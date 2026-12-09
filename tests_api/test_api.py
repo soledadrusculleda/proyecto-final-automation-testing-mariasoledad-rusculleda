@@ -54,3 +54,31 @@ def test_eliminar_post():
 
     assert response.status_code == 200
     assert response.json() == {}
+
+
+@pytest.mark.api
+def test_encadenar_usuario_y_posts():
+    # 1. Obtener un usuario
+    logger.info("GET /users/1")
+    response = requests.get(f"{BASE_URL}/users/1")
+    assert response.status_code == 200
+    id_usuario = response.json()["id"]
+
+    # 2. Con el id del usuario, obtener sus posts
+    logger.info("GET /posts?userId=%s", id_usuario)
+    response = requests.get(f"{BASE_URL}/posts", params={"userId": id_usuario})
+    assert response.status_code == 200
+    posts = response.json()
+    assert len(posts) > 0
+    for post in posts:
+        assert post["userId"] == id_usuario
+
+    # 3. Con el id del primer post, obtener sus comentarios
+    id_post = posts[0]["id"]
+    logger.info("GET /posts/%s/comments", id_post)
+    response = requests.get(f"{BASE_URL}/posts/{id_post}/comments")
+    assert response.status_code == 200
+    comentarios = response.json()
+    assert len(comentarios) > 0
+    for comentario in comentarios:
+        assert comentario["postId"] == id_post
