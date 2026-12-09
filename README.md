@@ -93,6 +93,7 @@ pytest tests/test_checkout.py
 | `test_obtener_post_inexistente` | GET | Negativo: devuelve 404 |
 | `test_crear_post` | POST | Crea los posts de `posts.json` y devuelve 201 |
 | `test_eliminar_post` | DELETE | Devuelve 200 |
+| `test_encadenar_usuario_y_posts` | GET | Encadenamiento: obtiene un usuario, con su id busca sus posts y con el id del primer post busca los comentarios |
 
 ## Reportes
 
