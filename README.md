@@ -21,16 +21,34 @@ Las páginas de la tienda están organizadas con el patrón **Page Object Model*
 ## Estructura del proyecto
 
 ```text
-.github/workflows/
-datos/
-pages/
-tests/
-tests_api/
-utils/
-conftest.py
-pytest.ini
-requirements.txt
-README.md
+.
+├── .github/workflows/
+│   └── tests.yml
+├── datos/
+│   ├── login.csv
+│   ├── productos.json
+│   ├── checkout.json
+│   └── posts.json
+├── pages/
+│   ├── login_page.py
+│   ├── inventory_page.py
+│   ├── cart_page.py
+│   └── checkout_page.py
+├── tests/
+│   ├── test_login.py
+│   ├── test_inventario.py
+│   ├── test_carrito.py
+│   └── test_checkout.py
+├── tests_api/
+│   └── test_api.py
+├── utils/
+│   ├── driver.py
+│   ├── datos.py
+│   └── logger.py
+├── conftest.py
+├── pytest.ini
+├── requirements.txt
+└── README.md
 ```
 
 - **datos/**: archivos CSV y JSON con los datos que usan los tests.
