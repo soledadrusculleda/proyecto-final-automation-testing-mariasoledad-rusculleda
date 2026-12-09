@@ -1,0 +1,4 @@
+[
+  {"title": "Pruebas de UI", "body": "Selenium con Page Object Model", "userId": 1},
+  {"title": "Pruebas de API", "body": "Requests con JSONPlaceholder", "userId": 2}
+]
