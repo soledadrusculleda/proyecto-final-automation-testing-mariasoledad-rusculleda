@@ -2,13 +2,17 @@ import pytest
 
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
+from utils.datos import leer_json
+
+DATOS = leer_json("datos/checkout.json")
 
 
 @pytest.mark.ui
 def test_checkout_completo(usuario_logueado):
     inventario = usuario_logueado
     inventario.obtener_titulo()
-    productos = ["Sauce Labs Backpack", "Sauce Labs Bolt T-Shirt"]
+    productos = DATOS["productos"]
+    comprador = DATOS["comprador"]
 
     total_esperado = 0
     for producto in productos:
@@ -19,7 +23,7 @@ def test_checkout_completo(usuario_logueado):
     CartPage(inventario.driver).ir_al_checkout()
 
     checkout = CheckoutPage(inventario.driver)
-    checkout.completar_datos("Maria", "Rusculleda", "1425")
+    checkout.completar_datos(comprador["nombre"], comprador["apellido"], comprador["codigo_postal"])
 
     assert checkout.obtener_subtotal() == pytest.approx(total_esperado)
 
